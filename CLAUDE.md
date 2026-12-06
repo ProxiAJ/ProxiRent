@@ -22,11 +22,12 @@ Work is tracked in GitHub Issues. Each issue has an owner label (`josh`, `arkar`
 7. **Do not edit `.claude/`, `.mcp.json` or CI workflows** unless the task is specifically about them.
 8. **Explain as you go.** We want to understand the architecture, not just get working code. Briefly explain why, not only what.
 9. **Ask when unsure.** If an issue is unclear or conflicts with this file, stop and ask instead of guessing.
+10. **No em dashes** in any writing: docs, code comments, commit messages and PR descriptions.
 
 ## Tech stack
 
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, React Hook Form + Zod, Mapbox GL
-- **Backend:** Next.js Server Actions and Route Handlers (a Vercel Cron job is only for a weekly ping that keeps the free Supabase project awake; listings are fetched on demand, not by cron)
+- **Backend:** Next.js Server Actions and Route Handlers (a Vercel Cron job only pings the database every 3 days so the free Supabase project, which pauses after 7 days without activity, stays awake; listings are fetched on demand, not by cron)
 - **Data:** Supabase Postgres with PostGIS, Supabase Auth via `@supabase/ssr`, Supabase Storage, Drizzle ORM for schema and migrations
 - **Hosting:** Vercel (preview deploy per PR, production from `main`)
 - **Testing:** Vitest for unit tests, Playwright for end-to-end tests
@@ -72,6 +73,7 @@ Before opening a PR, `npm run lint`, `npm run typecheck` and `npm test` must pas
 
 - TypeScript strict mode; avoid `any`
 - Server code (database, RentCast, secrets) stays on the server; never import it into client components
+- Environment variables without the `NEXT_PUBLIC_` prefix are server-only secrets (for example `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `RENTCAST_API_KEY`). Never import them into client components or give them a `NEXT_PUBLIC_` prefix
 - Validate all user input with Zod
 - Keep components small; put shared UI in `src/components`, data access in `src/db`, external APIs in `src/lib`
 - Write a test for any logic that handles money, limits or permissions (budget guard, posting limits, roles)
